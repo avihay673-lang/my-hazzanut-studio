@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אולפן החזנות שלי</title>
+<meta name="claude:search" content="אולפן חזנות אישי בעברית: שיעורי הקלטת שירה, מדריך עבודה עם מיקסר, שיעורי אקולייזר, קומפרסור, ריוורב ודיליי עם מעבדת אפקטים חיה, מרכז מקאמים ורבעי טונים עם השמעת סולמות ואימון שמיעה, ומחברת לניהול שירים והקלטות. עיצוב בהשראת שולחן מיקסר.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">אולפן החזנות שלי</a>
+  <nav class="nav scroll" id="nav">
+    <a href="#home">ראשי</a>
+    <a href="#record">הקלטת שירה</a>
+    <a href="#mixer">המיקסר</a>
+    <a href="#fx">אפקטים</a>
+    <a href="#maqam">מקאמים</a>
+    <a href="#notebook">מחברת</a>
+  </nav>
+  <span class="sync" id="sync" title="מצב שמירה">שמירה מקומית</span>
+</header>
+
+<main>
+  <!-- מסך ראשי -->
+  <section class="view" id="v-home">
+    <div class="band hero">
+      <h1>האולפן שלך. ערוץ אחרי ערוץ.</h1>
+      <p class="lead">כל תחום לימוד הוא ערוץ בקונסולה. ככל שתסיים שיעורים — הפיידר עולה. לחץ על ערוץ כדי להיכנס.</p>
+      <div class="console" id="console"></div>
+    </div>
+    <div class="band">
+      <h2>מה עושים היום?</h2>
+      <div class="grid3" id="nextSteps"></div>
+    </div>
+  </section>
+
+  <!-- הקלטת שירה -->
+  <section class="view" id="v-record">
+    <div class="band">
+      <h1>הקלטת שירה</h1>
+      <p class="lead">איך מקליטים חזנות ברמה מקצועית: מיקרופון, מרחק, רמות, חדר. בסוף — בודק רמות לקובץ שהקלטת.</p>
+      <div class="lessons" data-sec="record"></div>
+    </div>
+    <div class="band alt">
+      <h2>בודק רמות להקלטה</h2>
+      <p>טען קובץ שהקלטת (מהמיקסר, מהטלפון או מהאייפד). הבודק ימדוד את השיא, העוצמה הממוצעת ומספר נקודות הקליפינג, ויגיד לך אם הרמות תקינות.</p>
+      <label class="filebtn">בחר קובץ הקלטה<input type="file" id="lvFile" accept="audio/*"></label>
+      <div class="fig wave"><canvas id="lvWave"></canvas></div>
+      <div id="lvReport" class="report"></div>
+    </div>
+  </section>
+
+  <!-- מיקסר -->
+  <section class="view" id="v-mixer">
+    <div class="band">
+      <h1>המיקסר שלך</h1>
+      <p class="lead">סדר עבודה מלא, מההדלקה ועד ההקלטה — לפי חוברת ההוראות הרשמית של היצרן. סמן כל שלב אחרי שביצעת אותו על המיקסר עצמו.</p>
+      <p class="warn">מילים בתיבה אפורה, כמו <span class="en">HOME</span>, הן מה שכתוב על המיקסר עצמו. לא צריך לקרוא אותן — רק למצוא במסך את אותן אותיות בדיוק. המספרים "עמוד 37" וכו' מפנים לעמוד בחוברת ההוראות, אם תרצה לראות את התמונה המקורית.</p>
+      <div class="lessons" data-sec="mixer"></div>
+    </div>
+    <div class="band alt">
+      <h2>המיקסר שלך במספרים</h2>
+      <p>כל העובדות כאן נבדקו מול חוברת ההוראות הרשמית.</p>
+      <table class="facts stack"><thead><tr><th>נושא</th><th>מה יש במיקסר שלך</th><th>עמוד בחוברת</th></tr></thead><tbody id="facts"></tbody></table>
+      <h2 style="margin-top:32px">הציוד שלך</h2>
+      <div class="gear" id="gear"></div>
+      <h2 style="margin-top:32px">מפת החיבורים שלך</h2>
+      <p>מה מחברים לאן. עבוד לפי הסדר, כשהמיקסר והרמקול כבויים או בווליום נמוך.</p>
+      <table class="facts stack wiring"><thead><tr><th>מה</th><th>מאיפה</th><th>לאן</th><th>איזה כבל</th><th>הגדרה חשובה</th></tr></thead><tbody id="wiring"></tbody></table>
+      <p class="warn" style="margin-top:16px"><b>שריקה ברמקול (פידבק):</b> המיקרופון הקונדנסר רגיש מאוד. אם הרמקול מכוון אל המיקרופון — תשמע שריקה חזקה. אל תעמוד מול הרמקול עם המיקרופון, והתחל בווליום נמוך. <b>בזמן הקלטה עדיף לשמוע באוזניות ולכבות את הרמקול</b>, כי הקול מהרמקול נכנס להקלטה.</p>
+      <h2 style="margin-top:32px">פרטים נוספים לרשום</h2>
+      <p>הם נשמרים אוטומטית.</p>
+      <form id="specForm" class="specs"></form>
+    </div>
+  </section>
+
+  <!-- אפקטים -->
+  <section class="view" id="v-fx">
+    <div class="band">
+      <h1>אקולייזר, קומפרסור, ריוורב ודיליי</h1>
+      <p class="lead">ארבעת הכלים שבונים את הסאונד של הקול. קרא את השיעור, ואז שמע את ההשפעה במעבדה.</p>
+      <div class="lessons" data-sec="fx"></div>
+    </div>
+    <div class="band alt">
+      <h2>מעבדת אפקטים חיה</h2>
+      <p>טען הקלטה של הקול שלך, או השתמש בקול הדגמה מסונתז. הזז את הכפתורים ושמע מה כל אפקט עושה. הכפתור "בלי אפקטים" משמיע את הקול המקורי — כך משווים.</p>
+      <div class="labtop">
+        <label class="filebtn">טען קובץ קול<input type="file" id="fxFile" accept="audio/*"></label>
+        <button class="btn" id="fxDemo">קול הדגמה</button>
+        <button class="btn pri" id="fxPlay">נגן</button>
+        <button class="btn" id="fxStop">עצור</button>
+        <label class="tog"><input type="checkbox" id="fxBypass"> בלי אפקטים</label>
+        <span id="fxSrc" class="small">עוד לא נבחר קול</span>
+      </div>
+      <div class="rack" id="rack"></div>
+      <div class="presets"><span class="small">נקודות פתיחה:</span>
+        <button class="chip" data-p="dry">יבש וקרוב</button>
+        <button class="chip" data-p="shul">בית כנסת</button>
+        <button class="chip" data-p="hall">אולם קונצרטים</button>
+        <button class="chip" data-p="pop">שיר קצבי</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- מקאמים -->
+  <section class="view" id="v-maqam">
+    <div class="band">
+      <h1>מרכז מקאמים ורבעי טונים</h1>
+      <p class="lead">בחר מקאם, שמע את הסולם, לחץ על כל צליל, והפעל צליל בסיס קבוע כדי לשיר מעליו ולתרגל אינטונציה.</p>
+      <div class="mqlist scroll" id="mqList"></div>
+      <div class="mqbody">
+        <div class="fig ladder"><svg id="ladder" aria-label="סולם המקאם"></svg></div>
+        <div class="mqinfo" id="mqInfo"></div>
+      </div>
+      <div class="labtop">
+        <button class="btn pri" id="mqUp">נגן עולה</button>
+        <button class="btn" id="mqDown">נגן יורד</button>
+        <button class="btn" id="mqDrone">צליל בסיס: כבוי</button>
+        <label class="rng">הגבהה / הנמכה <input type="range" id="mqTr" min="-12" max="7" value="0"> <output id="mqTrO">0</output> חצאי טון</label>
+      </div>
+    </div>
+    <div class="band alt">
+      <h2>אימון שמיעה: חצי טון, ¾ טון או טון שלם?</h2>
+      <p>תשמע צליל בסיס ואחריו צליל שני. זהה את המרחק ביניהם. זה התרגיל החשוב ביותר כדי לשמוע ולשיר רבעי טונים נכון.</p>
+      <div class="labtop">
+        <button class="btn pri" id="etNew">שאלה חדשה</button>
+        <button class="btn" id="etAgain">השמע שוב</button>
+        <button class="chip" data-a="100">חצי טון</button>
+        <button class="chip" data-a="150">¾ טון</button>
+        <button class="chip" data-a="200">טון שלם</button>
+      </div>
+      <p id="etMsg" class="report"></p>
+      <div class="lessons" data-sec="maqam"></div>
+    </div>
+  </section>
+
+  <!-- מחברת -->
+  <section class="view" id="v-notebook">
+    <div class="band">
+      <h1>מחברת שירים והקלטות</h1>
+      <div class="nbtop">
+        <input type="search" id="nbSearch" placeholder="חיפוש שיר, מקאם או הערה">
+        <select id="nbFilter"></select>
+        <button class="btn pri" id="nbAdd">שיר חדש</button>
+      </div>
+      <div class="nbgrid">
+        <div id="nbList" class="nblist"></div>
+        <form id="nbForm" class="nbform" hidden></form>
+      </div>
+      <div class="labtop"><button class="btn" id="nbExport">גיבוי לקובץ</button><button class="btn" id="nbCopy">העתק גיבוי</button><span id="nbMsg" class="small"></span></div>
+    </div>
+  </section>
+</main>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
